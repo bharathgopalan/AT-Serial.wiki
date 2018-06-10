@@ -1,4 +1,4 @@
-#Welcome to the AT-Serial wiki!
+# Welcome to the AT-Serial wiki!
 When you work on an IOT project , It is quite common task to interact with a serial device via AT commands. Through this project the user can build a self executable jar , which exposes a RESTish interface , that allows you to interact with such a device . A serial device can be thought as an interface to which the user can send commands to expecting a known outcome or can poll for an asynchronous response from the serial device . An example of such device would be a SIM 900 GSM module or an AT based Zigbee module.
 
 # Introduction 
