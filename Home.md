@@ -1,0 +1,13 @@
+#Welcome to the AT-Serial wiki!
+When you work on an IOT project , It is quite common task to interact with a serial device via AT commands. Through this project the user can build a self executable jar , which exposes a RESTish interface , that allows you to interact with such a device . A serial device can be thought as an interface to which the user can send commands to expecting a known outcome or can poll for an asynchronous response from the serial device . An example of such device would be a SIM 900 GSM module or an AT based Zigbee module.
+
+# Introduction 
+Interacting with the serial device is usually a straight forward task . 
+1. However, It becomes really cumbersome to send every command in an hardcoded fashion . 
+2. Also a serial device is usually asynchronous , meaning that the users command response will also be mixed up with another command response from the device .  
+
+This project provides a better abstraction of the serial device and it will enable the user to do , for example build a test automation framework, with cleaner code using a well defined and tested interface and relieve the user of response parsing activity .  The jar spawns a server (default port 4444) , Which the user can post RESTish commands and expect an output . The jar can be run in any device that supports java (even a raspberry pi) and can be run for days . For example it is possible to build a device testing farm using this approach
+
+# Steps to use this 
+
+ 
