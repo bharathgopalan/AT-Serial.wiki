@@ -16,7 +16,7 @@ This project provides a better abstraction of the serial device and it will enab
 To build this project , you need java and maven to be installed in your PC . 
 1. Download the project on to your local PC . You will find two modules(at-commands and at-serial-abstraction). Open the ATSerialCommand.java file in the at-commands module 
 2. Define your commands . Command has three parts , the command name , the command type and an expected response . For example ZB_NTABLE("AT+NTABLE", CommandType.SEND, "Ntable:") . Here , the first parameter is the command string , the command type is send(means that it will be sent to the serial device) and the last parameter is the expected response . You can also use regular expressions to match the expected response 
-3.once the command has been defined , navigate to the root project , then to the directory at-serial-abstraction/target . There you will find the at-agent.jar created 
+3. once the command has been defined , navigate to the root project , then to the directory at-serial-abstraction/target . There you will find the at-agent.jar created 
 
 
 
