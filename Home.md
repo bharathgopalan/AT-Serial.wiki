@@ -6,8 +6,19 @@ Interacting with the serial device is usually a straight forward task , However
 1. It becomes really cumbersome to send every command in an hardcoded fashion . 
 2. Also a serial device is usually asynchronous , meaning that the users command response will also be mixed up with another command response from the device .  
 
-This project provides a better abstraction of the serial device and it will enable the user to do , for example build a test automation framework, with cleaner code using a well defined and tested interface and relieve the user of response parsing activity .  The jar spawns a server (default port 4444) , Which the user can post RESTish commands and expect an output . The jar can be run in any device that supports java (even a raspberry pi) and can be run for days . For example it is possible to build a device testing farm using this approach
+This project provides a better abstraction of the serial device and it will enable the user to do , for example build a test automation framework, with cleaner code using a well defined and tested interface and relieve the user of response parsing activity .  The jar spawns a server (default port 4444) , Which the user can post RESTish commands and expect an output . The jar can be run in any device that supports java (even a raspberry pi) and can be run for days . For example it is possible to build a device testing farm using this approach.
 
-# Steps to use this 
+**This project requires the user to define the command once (as different devices use different commands) and then you are all set !**
+***
+
+
+# Instructions 
+To build this project , you need java and maven to be installed in your PC . 
+1. Download the project on to your local PC . You will find two modules(at-commands and at-serial-abstraction). Open the ATSerialCommand.java file in the at-commands module 
+2. Define your commands . Command has three parts , the command name , the command type and an expected response . For example ZB_NTABLE("AT+NTABLE", CommandType.SEND, "Ntable:") . Here , the first parameter is the command string , the command type is send(means that it will be sent to the serial device) and the last parameter is the expected response . You can also use regular expressions to match the expected response 
+3.once the command has been defined , navigate to the root project , then to the directory at-serial-abstraction/target . There you will find the at-agent.jar created 
+
+
+
 
  
