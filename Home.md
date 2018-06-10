@@ -17,6 +17,13 @@ To build this project , you need java and maven to be installed in your PC .
 1. Download the project on to your local PC . You will find two modules(at-commands and at-serial-abstraction). Open the ATSerialCommand.java file in the at-commands module 
 2. Define your commands . Command has three parts , the command name , the command type and an expected response . For example ZB_NTABLE("AT+NTABLE", CommandType.SEND, "Ntable:") . Here , the first parameter is the command string , the command type is send(means that it will be sent to the serial device) and the last parameter is the expected response . You can also use regular expressions to match the expected response 
 3. once the command has been defined , navigate to the root project , then to the directory at-serial-abstraction/target . There you will find the at-agent.jar created 
+4. You can star the jar as follows  **java -jar at-agent.jar -pd /dev/cu.SLAB_USBtoUART -baud 115200**, Where -pd stands for the port descriptor of the pseudo serial device -baud refers to the baud rate (the default port is 4444) 
+5. Once started the service can be accessed via a http client (Please remember that the content-type should be application/json) 
+POST to -> http://localhost:4444 (content-type: application/json) payload : {"command":"ZB_NTABLE","commandParameters":["00","0000"]} , Here command params is a JSON array , If the command does not have command parameters ignore commandParameters
+6. Here is a sample response {"commandStatus":"SUCCESS","commandDuration":0.01,"commandOutput":["NTABLE:0000,00","LENGTH:00"]}. The command status can be SUCCESS, ERROR or TIMEOUT 
+ 
+
+
 
 
 
